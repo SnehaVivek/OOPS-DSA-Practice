@@ -32,7 +32,6 @@ names.reverse()
 clean_names=names.clear()
 print(clean_names)
 
-
 # Slicing the list 
 numbers=[1,2,3,4,5,8,6,7,10]
 print(numbers[2:6])
@@ -49,5 +48,29 @@ list=[]
 for x in range(10):
     list.append(x**2)
 print(list)
+
+# Create a list of even numbers using list comprehension
+even_numbers=[n for n in range (20) if n%2==0]
+print(even_numbers)
+
+# Sets in Python practice
+num=set([1,3,4,5,6,9])
+print(num.add(46))
+
+# Union of two sets 
+s1={1,2,3,45,67}
+s2={68,47,35,2,3}
+print(s1.union(s2))
+
+# Intersection of two sets
+print(s1.intersection(s2))
+
+# Symetric difference of two sets
+print(s1.symmetric_difference(s2))
+
+# check sets 
+print(s1.issubset(s2))
+print(s1.issuperset(s2))
+
 
 
