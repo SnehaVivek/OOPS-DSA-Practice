@@ -128,3 +128,18 @@ def binary_recursion(arr,target,first,last):
     return binary_recursion(arr,target,first,last-1)
 list6=[i for i in range(100)]
 print(binary_recursion(list6,56,0,100))
+
+# Merge sorting using recursion
+def Merge(list8,start,mid,last):
+    pass
+def MergeSort(list8,start,last):
+    if(start>=0):
+        return
+    mid = start + (last-start)//2
+    MergeSort(list8,start,mid)
+    MergeSort(list8,mid+1,last)
+    Merge(list8,start,mid,last)
+    return
+l0=[1,5,6,7,3,8,0,2,5]
+print(MergeSort(l0,0,len(l0)))
+

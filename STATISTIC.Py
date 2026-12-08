@@ -1,7 +1,13 @@
+# Statistics Basics 
+
+
+# Import all the modules
 import pandas as pd
 import numpy as np
 import math 
+from scipy import stats
 
+# Dataset
 df=pd.DataFrame({"Students":["Amit","Rahul","Priya","neha","karan"],"Marks":[50,60,70,80,90]})
 
 # Zth term 
@@ -40,6 +46,7 @@ print(correlation)
 
 # Outliers using zth score
 # Threshold is above 3 then it is a outlier.
+
 
 # Handling Outliers
 data = {
@@ -105,47 +112,131 @@ corr_2= new["Website_Visits"].corr(new["Purchase_Amount"])
 print(corr_2)
 
 #Calculate Q1, Q3 and IQR for Purchase Amount.
-Q1 = df["Purchase_Amount"].quantile(0.25)
-Q3 = df["Purchase_Amount"].quantile(0.75)
-
+Q1 = new["Purchase_Amount"].quantile(0.25)
+Q3 = new["Purchase_Amount"].quantile(0.75)
 IQR = Q3 - Q1
-
 print("\nQ1:", Q1)
 print("Q3:", Q3)
 print("IQR:", IQR)
 
-
-# 8. Calculate lower and upper outlier boundaries
-
+# Calculate lower and upper outlier boundaries
 lower_bound = Q1 - 1.5 * IQR
 upper_bound = Q3 + 1.5 * IQR
-
 print("\nLower Bound:", lower_bound)
 print("Upper Bound:", upper_bound)
 
-
-# 9. Identify outliers using IQR method
-
-iqr_outliers = df[
-    (df["Purchase_Amount"] < lower_bound) |
-    (df["Purchase_Amount"] > upper_bound)
-]
-
+# Identify outliers using IQR method
+iqr_outliers = new[(new["Purchase_Amount"] < lower_bound) | (new["Purchase_Amount"] > upper_bound)]
 print("\nIQR Outliers:")
-
 print(iqr_outliers[["Customer_ID", "Purchase_Amount"]])
 
-
-# 10. Identify outliers using Z-score method
-
-df["Purchase_Z_Score"] = zscore(df["Purchase_Amount"])
-
-zscore_outliers = df[
-    df["Purchase_Z_Score"].abs() > 3
-]
-
+# Identify outliers using Z-score method
+new["Z_Score"] = (new["Purchase_Amount"]-mean_income
+) / sd_income
+zscore_outliers = new[ new["Z_Score"].abs() > 3]
 print("\nZ-score Outliers:")
+print(zscore_outliers[["Customer_ID", "Purchase_Amount", "Z_Score"]])
 
-print(zscore_outliers[
-    ["Customer_ID", "Purchase_Amount", "Purchase_Z_Score"]
-])
+# Sample variance total will be n-1 instead of n in total population
+# Degree of Freedom - (n-1)
+# Bessel correction - dividing with less to have a correction
+
+
+## Methods of Sampling
+# Probability - Random, Systematic, Stratified, Cluster
+# Non-Probability - Quota, Snowball, Purposive
+
+#Probability
+#Random - Every member of the population has an equal chance of being selected.
+#Systematic - Selects members at regular intervals from a list.
+#Stratified - Divides the population into groups and randomly selects members from each group.
+#Cluster - Divides the population into clusters and randomly selects entire clusters.
+
+#Non-Probability
+#Quota - Selects participants based on predefined group quotas.
+#Snowball - Existing participants refer or recruit new participants.
+#Purposive - Selects participants based on specific characteristics or research objectives.
+
+# Sample Error
+np.random.seed(42)
+population = pd.Series(np.random.normal(60000, 10000, 10000))
+sample = population.sample(n=100,random_state=42)
+population_mean = population.mean()
+sample_mean = sample.mean()
+sampling_error = sample_mean - population_mean
+
+print("Population Mean:", population_mean)
+print("Sample Mean:", sample_mean)
+print("Sampling Error:", sampling_error)
+print("Absolute Error:", abs(sampling_error))
+
+# Confidence level values and intervals
+sample_mean = 60000
+population_std = 10000
+n = 100
+confidence_level = 0.95
+alpha = 1 - confidence_level
+# Z-critical value
+z_critical = stats.norm.ppf(1 - alpha / 2)
+# Standard error
+standard_error = population_std / np.sqrt(n)
+# Margin of error
+margin_of_error = z_critical * standard_error
+# Confidence interval
+lower_limit = sample_mean - margin_of_error
+upper_limit = sample_mean + margin_of_error
+
+print("Z-critical:", z_critical)
+print("Standard Error:", standard_error)
+print("Margin of Error:", round(margin_of_error, 2))
+print("Lower Limit:", round(lower_limit, 2))
+print("Upper Limit:", round(upper_limit, 2))
+
+np.random.seed(42)
+
+population = pd.DataFrame({
+
+    "Customer_ID": range(1, 10001),
+
+    "Region": (
+        ["North"] * 4000 +
+        ["South"] * 3000 +
+        ["East"] * 2000 +
+        ["West"] * 1000
+    ),
+
+    "Age": np.random.randint(
+        18, 65, 10000
+    ),
+
+    "Monthly_Income": np.random.normal(
+        50000, 8000, 10000
+    ).round(2),
+
+    "Purchase_Amount": np.random.normal(
+        5000, 1000, 10000
+    ).round(2),
+
+    "Customer_Rating": np.random.randint(
+        1, 6, 10000
+    )
+
+})
+#Part A – Population vs Sample
+#1. Calculate the population size.
+#2. Calculate the population mean of Monthly Income.
+#3. Calculate the population standard deviation of Purchase Amount.
+
+
+#Part B – Sampling Methods
+#6. Select 200 customers using simple random sampling.
+#7. Select 5% of the population using random sampling.
+
+
+
+#Part C – Sampling Error and Standard Error
+#13. Calculate the sampling error for Monthly Income.
+
+
+#Part D – Confidence Intervals
+#18. Calculate a 95% Z-confidence interval for Purchase Amount using known population standard deviation.
