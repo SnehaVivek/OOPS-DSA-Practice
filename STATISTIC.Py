@@ -223,20 +223,105 @@ population = pd.DataFrame({
 
 })
 #Part A – Population vs Sample
-#1. Calculate the population size.
-#2. Calculate the population mean of Monthly Income.
-#3. Calculate the population standard deviation of Purchase Amount.
+# Calculate the population size.
+size = population["Customer_ID"].count()
+# Calculate the population mean of Monthly Income.
+mean_month = population["Monthly_Income"].mean()
+# Calculate the population standard deviation of Purchase Amount.
+satd = population["Purchase_Amount"].std()
 
 
 #Part B – Sampling Methods
-#6. Select 200 customers using simple random sampling.
-#7. Select 5% of the population using random sampling.
+#Select 200 customers using simple random sampling.
+sample_new = population.sample(n=200,random_state=42)
+#Select 5% of the population using random sampling.
 
 
 
 #Part C – Sampling Error and Standard Error
-#13. Calculate the sampling error for Monthly Income.
+#Calculate the sampling error for Monthly Income.
+samplemean = sample_new["Monthly_Income"].mean()
+sampling_error = samplemean - mean_month
 
 
 #Part D – Confidence Intervals
-#18. Calculate a 95% Z-confidence interval for Purchase Amount using known population standard deviation.
+#Calculate a 95% Z-confidence interval for Purchase Amount using known population standard deviation.
+cl=0.95
+a = 1 - cl
+z = stats.norm.ppf(1 - a / 2)
+error = satd / np.sqrt(size)
+margin_error = z * error
+# Confidence interval
+lower = samplemean - margin_error
+upper = samplemean + margin_error
+print(upper)
+print(lower)
+
+# Population size
+population_size = len(population)
+
+# Population mean of Monthly Income
+population_mean_income = population["Monthly_Income"].mean()
+
+# Population standard deviation of Purchase Amount
+population_std_purchase = population["Purchase_Amount"].std(ddof=0)
+
+print("Part A- Population vs Sample")
+print("Population Size:", population_size)
+print("Population Mean of Monthly Income:", population_mean_income)
+print("Population Standard Deviation of Purchase Amount:", population_std_purchase)
+# Simple Random Sampling (200 customers)
+sample_200 = population.sample(n=200, random_state=42)
+
+print("Part B – Simple Random Sampling")
+print(sample_200.head())
+print("Sample Size:", len(sample_200))
+
+
+# Random Sampling (5% of population)
+sample_5_percent = population.sample(frac=0.05, random_state=42)
+
+print("\n5% Random Sample")
+print(sample_5_percent.head())
+print("Sample Size:", len(sample_5_percent))
+# Calculate sample mean of Monthly Income
+sample_mean_income = sample_200["Monthly_Income"].mean()
+
+# Calculate sampling error
+sampling_error = sample_mean_income - population_mean_income
+
+print("Part C – Sampling Error")
+print("Population Mean:", population_mean_income)
+print("Sample Mean:", sample_mean_income)
+print("Sampling Error:", sampling_error)
+
+
+## P-Value
+
+# H0: Probability of heads is 50% or less (p <= 0.5).
+#     Not biased towards heads.
+
+# H1: Probability of heads is greater than 50% (p > 0.5).
+#     Biased towards heads.
+
+# Small p-value:
+# Stronger evidence against H0.
+# Reject null hypothesis - biased towards heads.
+
+# Large p-value:
+# Insufficient evidence against H0.
+# Accept null hypothesis - not biased towards heads
+
+from scipy.stats import binomtest
+for heads in [5, 7, 9, 10]:
+    result = binomtest(
+        k=heads,
+        n=10,
+        p=0.5,
+        alternative="greater"
+    )
+    print(
+        "Heads:", heads,
+        "P-value:", result.pvalue
+    )
+

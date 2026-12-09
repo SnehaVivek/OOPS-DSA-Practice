@@ -71,13 +71,13 @@ print_reverse_number(8)
 
 # Check if array is sorted using recusion
 def checksort(arr):
-    if(len(arr)==0 or len(arr)==1):
-        return print("Yes")
-    elif (arr[0]<arr[1]):
-        return print("No")
-    else:
-        return print("No")
-checksort([2,5,3,7,1,5,8])
+    if len(arr) <= 1:
+        return True
+    if arr[0] > arr[1]:
+        return False
+    return checksort(arr[1:])
+print(checksort([2, 5, 3, 7, 1, 5, 8])) 
+
 # Normal way checking and sorting using 'For' function
 class check_and_sort:
     def check(self,a):
@@ -99,47 +99,44 @@ check_and_sort().check(list5)
 
 # Sum of an Array using recursion
 def sum_array(arry):
-    if (len(arry)==1):
-        return arry[0]
+    if len(arry) == 0:
+        return 0
     sum_left = sum_array(arry[1:])
     return sum_left + arry[0]
 print(sum_array(list5))
 
 # Linear search using recursion 
 def linear_recursion(arr,target,index):
-    if (len(arr)==index):
+    if index == len(arr):
         return False
-    if (len(arr)==target):
+    if arr[index] == target:
         return True
-    ans = linear_recursion(arr,target,index+1)
-    return arr[index]==target or ans
+    return linear_recursion(arr, target, index + 1)
 r=[1,4,2,3,6,7,8,4,5,6,0,7]
-print(linear_recursion(r,10,6))
+print(linear_recursion(r,10,0))
 
 # Binary search using recusion
 def binary_recursion(arr,target,first,last):
     if(first>last):
         return False
-    mid=first+(last+first)//2
+    mid=first+(last-first)//2
     if (arr[mid]==target):
         return True
     if (target>arr[mid]):
-        return binary_recursion(arr,target,first+1,last)
-    return binary_recursion(arr,target,first,last-1)
+        return binary_recursion(arr,target,mid+1,last)
+    return binary_recursion(arr,target,first,mid-1)
 list6=[i for i in range(100)]
-print(binary_recursion(list6,56,0,100))
+print(binary_recursion(list6,56,0,len(list6)-1))
 
-# Merge sorting using recursion
-def Merge(list8,start,mid,last):
-    pass
-def MergeSort(list8,start,last):
-    if(start>=0):
-        return
-    mid = start + (last-start)//2
-    MergeSort(list8,start,mid)
-    MergeSort(list8,mid+1,last)
-    Merge(list8,start,mid,last)
-    return
-l0=[1,5,6,7,3,8,0,2,5]
-print(MergeSort(l0,0,len(l0)))
+# Palindrome
+def palindrome(s1,start,end):
+    if(start>=end):
+        return True
+    if(s1[start]!=s1[end]):
+        return False
+    return palindrome(s1,start+1,end-1)
+
+def palindrome1(s1):
+    return palindrome(s1,0,len(s1)-1)
+print(palindrome1('nitinr'))
 
