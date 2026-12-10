@@ -135,8 +135,11 @@ def palindrome(s1,start,end):
     if(s1[start]!=s1[end]):
         return False
     return palindrome(s1,start+1,end-1)
-
 def palindrome1(s1):
     return palindrome(s1,0,len(s1)-1)
 print(palindrome1('nitinr'))
+
+
+
+
 

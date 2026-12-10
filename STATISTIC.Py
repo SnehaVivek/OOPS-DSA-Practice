@@ -325,3 +325,121 @@ for heads in [5, 7, 9, 10]:
         "P-value:", result.pvalue
     )
 
+# if p-value < significant value reject hypothesis.
+
+# Given:
+n=30
+mean_IQ_score_test = 112.5
+mean_IQ_score_population = 100
+std = 15
+alpha = 0.05
+zth = (mean_IQ_score_test - mean_IQ_score_population)/(std/math.sqrt(n))
+print(zth)
+
+# P-value 
+if zth > alpha:
+    print("Accept")
+elif zth < alpha: 
+    print("Reject")
+
+# 1-tail 
+z_critical= stats.norm.ppf(95)
+print(z_critical)
+if zth >= z_critical:
+    print("Reject H0")
+    print("Sales have significantly increased.")
+else:
+    print("Fail to reject H0")
+
+# 2-tail
+z_lower = stats.norm.ppf(1-alpha)
+z_higher = stats.norm.ppf(1-alpha/2)
+print(z_lower,z_higher)
+
+# t-score calculation
+population_mean=75
+sample=16
+sample_mean=78
+sample_std=6
+alpha = 0.05
+# T-score
+t=(sample_mean-population_mean)/(sample_std/sample)
+print(t)
+degree_of_freedom = sample -1
+
+# Question: Two separate groups of students (Group A with 12 students and Group B with 10 students) take the same quiz. Group A has a mean score of 78 with a standard deviation of 6, and Group B has a mean score of 73 with a standard deviation of 7. At α = 0.05 (assuming equal population variances), is there a significant difference between the two group means?
+# Question: Eight runners record their 5k times (in minutes) before and after a 4-week training plan. The mean difference (Before - After) is 1.5 minutes, with a standard deviation of the differences of 1.2 minutes. At α = 0.05, did the training plan reduce 5k times.
+
+# Paried one 
+it = np.array([60000, 65000, 70000, 75000, 80000])
+
+hr = np.array([45000, 50000, 55000, 60000, 65000])
+
+alpha = 0.05
+
+# Sample Means
+mean1 = np.mean(it)
+mean2 = np.mean(hr)
+
+# Sample Variances
+var1 = np.var(it, ddof=1)
+var2 = np.var(hr, ddof=1)
+
+# Sample Sizes
+n1 = len(it)
+n2 = len(hr)
+
+# Standard Error
+se = np.sqrt(var1 / n1 + var2 / n2)
+
+# T-statistic
+t_stat = (mean1 - mean2) / se
+
+# Welch Degrees of Freedom
+df = (var1 / n1 + var2 / n2)**2 / (
+    (var1 / n1)**2 / (n1 - 1)
+    + (var2 / n2)**2 / (n2 - 1)
+)
+
+# Critical Value
+t_critical = stats.t.ppf(1 - alpha / 2, df)
+
+print("IT Mean:", mean1)
+print("HR Mean:", mean2)
+print("T-statistic:", t_stat)
+print("Degrees of Freedom:", df)
+print("Critical Value:", t_critical)
+
+if abs(t_stat) >= t_critical:
+    print("Reject H0")
+else:
+    print("Fail to reject H0")
+
+# Two tailed 2 sample 
+
+# Given data
+n1, x1, s1 = 12, 13.4, 0.8  # Group A (New Routine)
+n2, x2, s2 = 12, 14.1, 1.0  # Group B (Standard Routine)
+alpha = 0.05
+
+# Perform two-sample t-test assuming equal variances
+t_stat, p_val = stats.ttest_ind_from_stats(
+    mean1=x1, std1=s1, nobs1=n1,
+    mean2=x2, std2=s2, nobs2=n2,
+    equal_var=True
+)
+
+# Calculate degrees of freedom and critical t-value (two-tailed)
+df = n1 + n2 - 2
+t_crit = stats.t.ppf(1 - alpha / 2, df)
+
+print(f"Degrees of Freedom: {df}")
+print(f"t-statistic: {t_stat:.4f}")
+print(f"Critical t-value: ±{t_crit:.4f}")
+print(f"p-value: {p_val:.4f}")
+
+# Decision rule
+if p_val < alpha:
+    print("Reject the null hypothesis: Significant difference exists.")
+else:
+    print("Fail to reject the null hypothesis: No significant difference.")
